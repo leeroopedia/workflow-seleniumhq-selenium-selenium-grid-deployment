@@ -1,0 +1,17 @@
+# Selenium Grid - Node Configuration
+# Registers with a Hub and provides browser execution slots.
+
+[server]
+port = 5555
+host = "0.0.0.0"
+
+[node]
+max-sessions = 4
+session-timeout = 300
+override-max-sessions = false
+detect-drivers = true
+
+[events]
+publish = "tcp://hub-host:4442"
+subscribe = "tcp://hub-host:4443"
+bind = false

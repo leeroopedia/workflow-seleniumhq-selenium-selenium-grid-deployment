@@ -1,0 +1,25 @@
+# Selenium Grid - Hub Configuration
+# Runs Router, Distributor, Session Queue, and Event Bus.
+# Nodes connect separately to execute browser sessions.
+
+[server]
+port = 4444
+host = "0.0.0.0"
+max-threads = 48
+
+[events]
+publish = "tcp://*:4442"
+subscribe = "tcp://*:4443"
+bind = true
+
+[distributor]
+healthcheck-interval = 120
+reject-unsupported-caps = false
+newsession-threadpool-size = 12
+
+[sessionqueue]
+session-request-timeout = 300
+session-retry-interval = 5
+
+[router]
+disable-ui = false

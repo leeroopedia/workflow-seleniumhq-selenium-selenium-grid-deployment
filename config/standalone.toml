@@ -1,0 +1,25 @@
+# Selenium Grid - Standalone Configuration
+# All components run in a single process.
+# Suitable for local development and small teams.
+
+[server]
+port = 4444
+host = "0.0.0.0"
+max-threads = 24
+
+[node]
+max-sessions = 4
+session-timeout = 300
+override-max-sessions = false
+detect-drivers = true
+
+[distributor]
+healthcheck-interval = 120
+reject-unsupported-caps = false
+
+[sessionqueue]
+session-request-timeout = 300
+session-retry-interval = 5
+
+[router]
+disable-ui = false

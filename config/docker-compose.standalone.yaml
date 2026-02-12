@@ -1,0 +1,21 @@
+# Selenium Grid - Docker Compose Standalone
+# Single container running all Grid components.
+
+version: "3.8"
+
+services:
+  selenium-grid:
+    image: selenium/standalone-chrome:latest
+    ports:
+      - "4444:4444"
+      - "7900:7900"
+    environment:
+      - SE_NODE_MAX_SESSIONS=4
+      - SE_SESSION_REQUEST_TIMEOUT=300
+      - SE_NODE_SESSION_TIMEOUT=300
+    shm_size: "2g"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4444/readyz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
